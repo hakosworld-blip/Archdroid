@@ -1,49 +1,65 @@
-# Archdroid — organized files
+# ArchDroid
 
-Source: `hakosworld-blip/Archdroid` on GitHub. The original zip and the
-untouched APK were removed after extraction. The fixed test APK is
-[Archdroid-fixed-test.apk](Archdroid-fixed-test.apk).
+ArchDroid is an Arch Linux desktop for Android. It runs in a single
+WebView activity and loads its desktop page from assets bundled with
+the app.
 
-> Note: this is a **decompiled APK**, not original source code.
-> There is no Gradle build here. The app's own code is in smali form.
-> For Java source you would need a decompiler (for example JADX) on `dex/classes.dex`.
+![Android](https://img.shields.io/badge/Android-21%2B-brightgreen)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 
-Package: `com.archdroidv1.a0.a0` · version 1.0 · minSdk 21 / targetSdk 34
-One activity: `MainActivity` (WebView-based). Web content is stored encoded in
-`EmbeddedAssets` and decrypted at run time by `libscreennative.so`
-(`MainActivity.nativeDecryptScreen`). That payload is not decrypted here.
+## Features
 
-## Layout
+- A full desktop home screen with app windows, a taskbar and a system tray
+- A built-in browser with tabs, back and forward navigation, and reload
+- Desktop sites load as top-level pages, so sites that block framing show correctly
+- The browser sends a desktop Linux Chrome user agent
+- A new browser tab opens [google.com](https://www.google.com/) by default
+- Native screen handling in `libscreennative.so`
 
-| Path | What is inside |
-|---|---|
-| [Archdroid-fixed-test.apk](Archdroid-fixed-test.apk) | Signed test APK with the fixed browser (2.6 MB) |
-| [Archdroid/manifest/AndroidManifest.xml](Archdroid/manifest/AndroidManifest.xml) | Decoded manifest (readable) + binary original |
-| [Archdroid/smali/com/archdroidv1/a0/a0/](Archdroid/smali/com/archdroidv1/a0/a0/) | App code in smali — 119 classes (`MainActivity`, `EmbeddedAssets`, splash views, bridges…) |
-| [Archdroid/dex/classes.dex](Archdroid/dex/classes.dex) | Raw Dalvik bytecode (5.7 MB) |
-| [Archdroid/native-libs/](Archdroid/native-libs/) | `libscreennative.so` for arm64-v8a, armeabi-v7a, x86, x86_64 |
-| [Archdroid/resources/xml-decoded/](Archdroid/resources/xml-decoded/) | 155 decoded XML resources (names were shrunk, e.g. `0M.xml`) |
-| [Archdroid/resources/images/](Archdroid/resources/images/) | 170 PNGs: `png/` (60) + `nine-patch/` (110, `.9.png`) |
-| [Archdroid/resources/raw-binary/resources.arsc](Archdroid/resources/raw-binary/resources.arsc) | Resource table |
-| [Archdroid/class-index/](Archdroid/class-index/) | Class/method lists per library: `app.txt`, `androidx.txt`, `kotlin.txt`, `kotlinx-coroutines.txt`, `all-strings.txt`, … |
-| [Archdroid/signing/META-INF/](Archdroid/signing/META-INF/) | Certificate, manifest and library version files from the APK |
-| [Archdroid/assets/dexopt/](Archdroid/assets/dexopt/) | Baseline profiles (`baseline.prof`, `baseline.profm`) |
-| [Archdroid/metadata/](Archdroid/metadata/) | Kotlin builtins + coroutines debug probes |
-| [Archdroid/README-decompiled.md](Archdroid/README-decompiled.md) | Notes that came inside the zip |
+## Screenshots
 
-Total: 538 files, about 15 MB extracted.
+Run the app on Android and open the browser window to see the desktop.
 
-## App facts (from the manifest)
+## Requirements
 
-- Label: “ArchDroid v1.0.0”, single launcher activity, deep link `archdroidv1.a0.a0://`
-- Permissions: Internet, camera, microphone, fine/coarse location, notifications,
-  install packages, vibrate, storage (up to SDK 28)
-- `usesCleartextTraffic=true`, landscape-locked (`screenOrientation=6`)
+- Android 5.0 (API 21) or higher
+- Internet access for web content
 
-## What to do next
+## Install
 
-1. **Read the code:** start at `smali/com/archdroidv1/a0/a0/MainActivity.smali`
-   and `EmbeddedAssets.smali`; use `class-index/app.txt` as a map.
-2. **Get Java source:** run JADX on `dex/classes.dex`.
-3. **Rebuild a project:** this dump cannot be built as-is. You would create a new
-   Android project and port the logic, or use apktool on the APK to get a rebuildable tree.
+Download the app from the [Releases](https://github.com/hakosworld-blip/Archdroid/releases)
+page, or build it from source below. Allow installs from unknown sources
+when Android asks.
+
+## Build
+
+You need a JDK and a signing key. Build the code file, pack it with
+the manifest, resources and native libraries, align the package, and
+sign it before you install it.
+
+## Project structure
+
+```
+.
+├── fixed-browser/     Browser fix: MainActivity, EmbeddedAssets, index.html
+├── java-source/       Java source for MainActivity and EmbeddedAssets
+└── README.md
+```
+
+## How it works
+
+`MainActivity` hosts the WebView. `EmbeddedAssets` holds the desktop
+page as a Base64 string and serves it at `https://embedded.local/index.html`.
+The page in `fixed-browser/index.html` is the readable copy of that
+page. A new tab calls `AndroidBridge.openDesktopUrl(url)`, which loads
+the address in the main WebView as a top-level page.
+
+## Permissions
+
+Internet, access network state, camera, microphone, fine and coarse
+location, notifications, install packages, vibrate, and storage on
+Android 9 and below.
+
+## License
+
+No license file is present yet. All rights reserved by the author.
