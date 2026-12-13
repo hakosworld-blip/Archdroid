@@ -1,7 +1,8 @@
 # Archdroid — organized files
 
-Source: `hakosworld-blip/Archdroid` on GitHub, file `Archdroid.zip` (5.9 MB), extracted here.
-Original zip kept at [archive/Archdroid.zip](archive/Archdroid.zip).
+Source: `hakosworld-blip/Archdroid` on GitHub. The original zip and the
+untouched APK were removed after extraction. The fixed test APK is
+[Archdroid-fixed-test.apk](Archdroid-fixed-test.apk).
 
 > Note: this is a **decompiled APK**, not original source code.
 > There is no Gradle build here. The app's own code is in smali form.
@@ -16,7 +17,7 @@ One activity: `MainActivity` (WebView-based). Web content is stored encoded in
 
 | Path | What is inside |
 |---|---|
-| [Archdroid/original/Archdroid_pgl_brickly.apk](Archdroid/original/Archdroid_pgl_brickly.apk) | The untouched APK (2.7 MB) |
+| [Archdroid-fixed-test.apk](Archdroid-fixed-test.apk) | Signed test APK with the fixed browser (2.6 MB) |
 | [Archdroid/manifest/AndroidManifest.xml](Archdroid/manifest/AndroidManifest.xml) | Decoded manifest (readable) + binary original |
 | [Archdroid/smali/com/archdroidv1/a0/a0/](Archdroid/smali/com/archdroidv1/a0/a0/) | App code in smali — 119 classes (`MainActivity`, `EmbeddedAssets`, splash views, bridges…) |
 | [Archdroid/dex/classes.dex](Archdroid/dex/classes.dex) | Raw Dalvik bytecode (5.7 MB) |
@@ -43,6 +44,6 @@ Total: 538 files, about 15 MB extracted.
 
 1. **Read the code:** start at `smali/com/archdroidv1/a0/a0/MainActivity.smali`
    and `EmbeddedAssets.smali`; use `class-index/app.txt` as a map.
-2. **Get Java source:** run JADX on `dex/classes.dex` (or the APK in `original/`).
+2. **Get Java source:** run JADX on `dex/classes.dex`.
 3. **Rebuild a project:** this dump cannot be built as-is. You would create a new
    Android project and port the logic, or use apktool on the APK to get a rebuildable tree.
