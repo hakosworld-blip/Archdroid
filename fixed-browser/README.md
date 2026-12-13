@@ -59,7 +59,7 @@ shows the built-in home page instead of a blank frame.
 A signed test APK is at the project root:
 [Archdroid-fixed-test.apk](../Archdroid-fixed-test.apk)
 (2.6 MB, debug signature, SHA-256
-`f2d719c0e2afaf0fa66cb8d5acd3668672ae0ac7b2b093316e601e2d4de3b1dd`).
+`aec7977a01310dd3ba50eb821f3a4efdb82dfb7f79398d384886566a426fa9dc`).
 
 It was built from the original APK: the code file was disassembled,
 the same three patches were applied in smali form (new embedded
